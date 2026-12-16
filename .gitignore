@@ -1,0 +1,18 @@
+# 编译产物
+Buwangle
+别忘了.app/
+*.dmg
+*.pkg
+
+# 本地运行数据与备份（含个人隐私，不入库）
+items.json
+instance.pid
+main.swift.bak
+main.swift.bak*
+icons/
+
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
