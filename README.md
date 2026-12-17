@@ -64,6 +64,17 @@
 - **草稿编辑**：所有修改先暂存，点「确认提交」才生效；未提交关窗会提示
 - **关于窗口**：作者信息
 
+## 下载安装包（推荐）
+
+不想编译的话，可直接下载现成安装包（macOS 12.0+）：
+
+| 平台 | .dmg | .pkg |
+| --- | --- | --- |
+| GitHub | [下载 dmg](https://github.com/MrCai611/buwangle/raw/main/%E5%88%AB%E5%BF%98%E4%BA%86-1.0.dmg) | [下载 pkg](https://github.com/MrCai611/buwangle/raw/main/%E5%88%AB%E5%BF%98%E4%BA%86-1.0.pkg) |
+| 码云 Gitee | [下载 dmg](https://gitee.com/DaBaiCai611/buwangle/raw/main/%E5%88%AB%E5%BF%98%E4%BA%86-1.0.dmg) | [下载 pkg](https://gitee.com/DaBaiCai611/buwangle/raw/main/%E5%88%AB%E5%BF%98%E4%BA%86-1.0.pkg) |
+
+国内网络推荐用码云链接，速度更快。`.dmg` 打开后把 App 拖进「应用程序」即可；`.pkg` 双击按提示安装。
+
 ## 编译安装
 
 要求 macOS 12.0+，需安装 Xcode Command Line Tools（提供 `swiftc`）。
