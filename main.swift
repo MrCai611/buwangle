@@ -1404,7 +1404,7 @@ final class CalendarPicker: NSViewController {
 
 // MARK: - 管理窗口
 
-class ManageWindowController: NSWindowController, NSTableViewDataSource, NSTableViewDelegate, NSWindowDelegate {
+class ManageWindowController: NSWindowController, NSTableViewDataSource, NSTableViewDelegate, NSWindowDelegate, NSTextFieldDelegate {
     let tableView = NSTableView()
     var nameField: NSTextField!
     var categoryPopup: NSPopUpButton!
@@ -1501,12 +1501,14 @@ class ManageWindowController: NSWindowController, NSTableViewDataSource, NSTable
         nameField = NSTextField(frame: NSRect(x: x, y: 706, width: 420, height: 26))
         nameField.placeholderString = "例如：妈妈生日"
         nameField.target = self; nameField.action = #selector(formChanged(_:))
+        nameField.delegate = self
         root.addSubview(nameField)
 
         root.addSubview(makeLabel("备注说明", NSRect(x: x, y: 672, width: 120, height: 18)))
         notesField = NSTextField(frame: NSRect(x: x, y: 646, width: 420, height: 26))
         notesField.placeholderString = "可选：备注、说明等"
         notesField.target = self; notesField.action = #selector(formChanged(_:))
+        notesField.delegate = self
         root.addSubview(notesField)
 
         root.addSubview(makeLabel("类别", NSRect(x: x, y: 608, width: 120, height: 18)))
@@ -1879,6 +1881,23 @@ class ManageWindowController: NSWindowController, NSTableViewDataSource, NSTable
         iconPreview.image = ev.image(template: false)
         iconInfoLabel.stringValue = "图标：\(iconLabel(ev.icon))"
         updateDateInfo(ev)
+        markEdited()
+    }
+
+    // 文本输入实时同步：NSTextField 的 action 只在回车/失焦时才触发，
+    // 边打字时不会触发，导致备注不进草稿、确认按钮不亮。
+    // 这里用 delegate 在每次按键时就把名称/备注写进草稿并刷新按钮状态。
+    func controlTextDidChange(_ obj: Notification) {
+        guard !updatingForm, let field = obj.object as? NSTextField else { return }
+        guard var ev = currentEv() else { return }
+        if field === notesField {
+            ev.notes = field.stringValue
+        } else if field === nameField {
+            ev.title = field.stringValue.isEmpty ? "未命名" : field.stringValue
+        } else {
+            return
+        }
+        draft = ev
         markEdited()
     }
 
